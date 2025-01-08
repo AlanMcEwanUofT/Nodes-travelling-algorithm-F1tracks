@@ -1,0 +1,5 @@
+Names and locations
+first (5.0, 6.0)
+second (-6.0, 4.0)
+thrid (-5.0, -6.0)
+fourth (4.0, -5.0)
