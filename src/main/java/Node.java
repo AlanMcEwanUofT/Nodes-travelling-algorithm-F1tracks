@@ -21,12 +21,12 @@ public class Node {
     for(int i = 0; i < nodelist.size(); i++)
       {
         
-        if(!nodelist.get(i).name.equals(node.name))
+        if(!nodelist.get(i).equals(node))
         {
-          if(visited.contains(null))
+          if(visited.size() == 0)
           {
             double temp = node.Calcdistance(nodelist.get(i));
-            if(temp<shortest || shortest==0)
+            if(temp<shortest || shortest==0.0)
               {
                 shortest = temp;
                 closest = nodelist.get(i);
@@ -36,7 +36,7 @@ public class Node {
           {
           for(int j = 0; j < visited.size(); j++)
             {
-              if(!nodelist.get(i).name.equals(visited.get(j).name))
+              if(!visited.contains(nodelist.get(i)))
               {
                 double temp = node.Calcdistance(nodelist.get(i));
                 if(temp<shortest || shortest==0)
@@ -44,12 +44,30 @@ public class Node {
                     shortest = temp;
                     closest = nodelist.get(i);
                   }
-              }
-            }
-          }
-        }
-      }
+              }}}}}
+            
+    visited.add(closest);
     return closest;
+  }
+
+  public ArrayList<Node> findPath(ArrayList<Node> nodelist, Node node, ArrayList<Node> visited)
+  {
+    while(!node.equals(nodelist.get(nodelist.size()-2)))
+      {
+        Node next = node.Findclosest(nodelist, node, visited);
+        findPath(nodelist, next, visited);
+      }
+    return visited;
+  }
+
+  public double connectTheDots(ArrayList<Node> visited)
+  {
+    double distance = 0.0;
+    for(int i = 0; i < visited.size()-2; i++)
+      {
+        distance += visited.get(i).Calcdistance(visited.get(i+1));
+      }
+    return distance;
   }
 
   public String toString()
